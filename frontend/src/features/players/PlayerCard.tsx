@@ -1,6 +1,6 @@
 import italicFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2?url";
 import normalFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useReducedMotion } from "@/animations/useReducedMotion";
 import HoloCard from "@/components/reactbits/HoloCard";
@@ -13,15 +13,20 @@ const H = 448;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // A card is drawn as an SVG image, and an image cannot reach the page's fonts, so Archivo travels inside it.
 let fonts: Promise<string> | null = null;
+// FileReader encodes off the main thread, so a card never stalls the walk-out while its font loads.
 const base64 = async (url: string) => {
-  const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
-  let out = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(out);
+  const blob = await (await fetch(url)).blob();
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+  return dataUrl.slice(dataUrl.indexOf(",") + 1);
 };
 const face = (style: string, data: string) =>
   `@font-face{font-family:Card;font-style:${style};font-weight:100 900;font-stretch:62.5% 125%;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
-const cardFonts = () =>
+export const cardFonts = () =>
   (fonts ??= Promise.all([base64(normalFont), base64(italicFont)])
     .then(([normal, italic]) => face("normal", normal) + face("italic", italic))
     .catch(() => ""));
@@ -30,14 +35,28 @@ const svg = (body: string, css: string) => `data:image/svg+xml;charset=utf-8,${e
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Card, Archivo, sans-serif"><style>${css}</style>${body}</svg>`)}`;
 const stat = (n: number | null | undefined, d = 0) => (n == null ? "–" : n.toFixed(d));
 
+// Percentiles rank raw values, so for these a high rank is not a strength: leave them out.
+const NOT_STRENGTHS = new Set(["xgc", "goals_conceded", "yellow_cards"]);
+const SHORT: Record<string, string> = {
+  xg: "xG", xa: "xA", goals: "GOALS", assists: "ASSISTS", threat: "THREAT", creativity: "CREATIVITY",
+  influence: "INFLUENCE", tackles: "TACKLES", cbi: "CLR BLK INT", recoveries: "RECOVERIES", bps: "BONUS PTS", saves: "SAVES",
+};
+const per90 = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2));
+
+/** What this player is best at for their position, strongest first, from their per-90 percentiles. */
+export function strengths(p: PlayerDetail, n: number) {
+  return [...(p.profile?.radar ?? [])].filter((a) => !NOT_STRENGTHS.has(a.stat)).sort((a, b) => b.percentile - a.percentile).slice(0, n);
+}
+
 /** Front: the club's shirt colours, the player, and this season's observed numbers. */
 function front(p: PlayerDetail, css: string): string {
   const [main, trim] = clubColours(p.tla);
   const ink = inkOn(main);
-  const rows: [string, string][] = [
-    ["MIN", stat(p.minutes)], ["G", stat(p.goals)], ["A", stat(p.assists)],
-    ["xG", stat(p.xg, 1)], ["xA", stat(p.xa, 1)], ["VALUE", p.market_value_eur ? euros(p.market_value_eur) : "–"],
-  ];
+  // A defender's card leads with tackles and clearances, a forward's with xG and threat: per 90, strongest first.
+  const best = strengths(p, 4).map((a): [string, string] => [`${SHORT[a.stat] ?? a.label.toUpperCase()} /90`, per90(a.per90)]);
+  const rows: [string, string][] = best.length === 4
+    ? [...best, ["MIN", stat(p.minutes)], ["VALUE", p.market_value_eur ? euros(p.market_value_eur) : "–"]]
+    : [["MIN", stat(p.minutes)], ["G", stat(p.goals)], ["A", stat(p.assists)], ["xG", stat(p.xg, 1)], ["xA", stat(p.xa, 1)], ["VALUE", p.market_value_eur ? euros(p.market_value_eur) : "–"]];
   return svg(`
     <rect width="${W}" height="${H}" fill="#0f1512"/>
     <rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="10" fill="${main}"/>
@@ -50,7 +69,7 @@ function front(p: PlayerDetail, css: string): string {
     <text x="26" y="296" fill="#ffd400" font-size="14" font-weight="700">${esc(p.profile?.role ?? p.team)}</text>
     ${rows.map(([k, v], i) => {
       const x = 26 + (i % 3) * 96, y = 340 + Math.floor(i / 3) * 56;
-      return `<text x="${x}" y="${y}" fill="#fff" font-size="${k === "VALUE" ? 19 : 24}" font-weight="900">${esc(v)}</text><text x="${x}" y="${y + 18}" fill="#9fb3a6" font-size="11" font-weight="700" letter-spacing="1.5">${k}</text>`;
+      return `<text x="${x}" y="${y}" fill="#fff" font-size="${k === "VALUE" ? 19 : 24}" font-weight="900">${esc(v)}</text><text x="${x}" y="${y + 18}" fill="#9fb3a6" font-size="${k.length > 10 ? 8.5 : 10}" font-weight="700" letter-spacing="0.6">${esc(k)}</text>`;
     }).join("")}
   `, css);
 }
@@ -73,13 +92,34 @@ function back(p: PlayerDetail, css: string): string {
   `, css);
 }
 
+const built = new Map<string, Promise<{ front: string; back: string }>>();
+/**
+ * Both faces of a player's card, with the font inside, built and decoded once. Decoding is the slow
+ * part, so callers can await this before starting an animation that shows the card.
+ */
+export function cardImages(player: PlayerDetail) {
+  let job = built.get(player.player_id);
+  if (!job) {
+    job = cardFonts().then(async (css) => {
+      const images = { front: front(player, css), back: back(player, css) };
+      await Promise.all([images.front, images.back].map((src) => { const img = new Image(); img.src = src; return typeof img.decode === "function" ? img.decode().catch(() => undefined) : undefined; }));
+      return images;
+    });
+    built.set(player.player_id, job);
+  }
+  return job;
+}
+
 /** A collectible card for the player. It tilts and catches the light; a tap flips it. */
 export function PlayerCard({ player, width = 220 }: { player: PlayerDetail; width?: number }) {
   const reduced = useReducedMotion();
-  const [css, setCss] = useState<string | null>(null);
-  useEffect(() => { void cardFonts().then(setCss); }, []);
-  const images = useMemo(() => (css === null ? null : { front: front(player, css), back: back(player, css) }), [player, css]);
-  if (!images) return <div style={{ width, height: Math.round(width * 1.4) }} />;
+  const [images, setImages] = useState<{ id: string; front: string; back: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void cardImages(player).then((faces) => { if (live) setImages({ id: player.player_id, ...faces }); });
+    return () => { live = false; };
+  }, [player]);
+  if (!images || images.id !== player.player_id) return <div style={{ width, height: Math.round(width * 1.4) }} />;
   // Without motion the card stays still, but it keeps its full size and stats.
   if (reduced) return <img src={images.front} width={width} height={Math.round(width * 1.4)} alt={`${player.name} card`} className="block rounded-[14px]" />;
   return (

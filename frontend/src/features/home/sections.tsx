@@ -4,9 +4,7 @@ import { Link } from "react-router-dom";
 
 import { gsap, useGSAP } from "@/animations/gsap";
 import { prefersReducedMotion, useReducedMotion } from "@/animations/useReducedMotion";
-import { Radar } from "@/components/charts/Radar";
 import ScrollStack, { ScrollStackItem } from "@/components/reactbits/ScrollStack";
-import { ShirtCard } from "@/components/football/ShirtCard";
 import { PlayerAvatar } from "@/components/ui/identity";
 import { DataState, EmptyState, Skeleton } from "@/components/ui/states";
 import { PinnedFixtures } from "@/features/matches/FixtureRail";
@@ -16,10 +14,10 @@ import { Scoreboard } from "@/features/matches/Scoreboard";
 import { ValuationScale } from "@/features/transfers/ValuationScale";
 import { ASSESSMENT, day, signed } from "@/lib/format";
 import { api } from "@/services/api";
-import type { PlayerDetail, RadarAxis } from "@/types/api";
+import { PlayerCard } from "@/features/players/PlayerCard";
 
 /** The one entrance on the page: a team sheet dropped onto the grass, settling flat. */
-export function Sheet({ children, tilt = -1.6, tint = "tint-mint" }: { children: ReactNode; tilt?: number; tint?: string }) {
+export function Sheet({ children, tilt = -1.6 }: { children: ReactNode; tilt?: number }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -31,10 +29,10 @@ export function Sheet({ children, tilt = -1.6, tint = "tint-mint" }: { children:
     },
     { scope: root },
   );
-  return <div ref={root} className={`sheet min-w-0 ${tint}`}>{children}</div>;
+  return <div ref={root} className="sheet panel-night min-w-0">{children}</div>;
 }
 
-export function Band({ id, title, lead, children, to, cta, tilt, tint }: {
+export function Band({ id, title, lead, children, to, cta, tilt }: {
   id?: string;
   title: string;
   lead: string;
@@ -42,7 +40,6 @@ export function Band({ id, title, lead, children, to, cta, tilt, tint }: {
   to: string;
   cta: string;
   tilt?: number;
-  tint?: string;
 }) {
   return (
     <section id={id} className="relative z-10">
@@ -52,7 +49,7 @@ export function Band({ id, title, lead, children, to, cta, tilt, tint }: {
           <p className="mt-3 text-[1.05rem] leading-snug text-muted">{lead}</p>
           <Link to={to} className="btn-ghost mt-5 hover:bg-white hover:!text-[#0f1512]">{cta}</Link>
         </div>
-        <Sheet tilt={tilt} tint={tint}>{children}</Sheet>
+        <Sheet tilt={tilt}>{children}</Sheet>
       </div>
     </section>
   );
@@ -63,7 +60,7 @@ const HomeSkeleton = () => <Skeleton className="h-64 w-full" />;
 export function MatchSection() {
   const query = useQuery({ queryKey: ["upcoming", 1], queryFn: () => api.upcoming(1) });
   return (
-    <Band tint="tint-peach" id="intelligence" title="Who is likely to win the next match?" lead="Win, draw and loss chances from form, Elo strength and squad data, scored against bookmaker prices." to="/app/matches" cta="Open Match Centre">
+    <Band id="intelligence" title="Who is likely to win the next match?" lead="Win, draw and loss chances from form, Elo strength and squad data, scored against bookmaker prices." to="/app/matches" cta="Open Match Centre">
       <DataState query={query} loading={<HomeSkeleton />} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No upcoming fixtures are loaded" />}>
         {(data) => <Scoreboard fixture={data[0]} />}
       </DataState>
@@ -80,7 +77,7 @@ export function FixturesSection() {
         <h2 data-pass className="mb-6 text-[clamp(2rem,3.4vw,3.1rem)]">Next on the fixture list</h2>
         <div className="mb-8"><FixtureBoard /></div>
       </div>
-      <PinnedFixtures fixtures={query.data} />
+      <div className="panel-paper"><PinnedFixtures fixtures={query.data} /></div>
     </section>
   );
 }
@@ -104,33 +101,33 @@ function usePlayerPair() {
 export function PlayerSection() {
   const query = usePlayerPair();
   return (
-    <Band tint="tint-lilac" title="Which players play alike?" lead="Per-90 profiles compared within sensible positions, so a score means two players do similar work." to="/app/players" cta="Open Player Lab" tilt={1.4}>
+    <Band title="Which players play alike?" lead="Per-90 profiles compared within sensible positions, so a score means two players do similar work." to="/app/players" cta="Open Player Lab" tilt={1.4}>
       <DataState query={query} loading={<HomeSkeleton />} isEmpty={(d) => !d} empty={<EmptyState title="Player profiles are not ready yet" />}>
         {(pair) => {
           const { a, b, score } = pair!;
-          const radar = (p: PlayerDetail, axes: RadarAxis[]) => axes.map((axis) => ({ ...axis, percentile: p.profile?.percentiles[axis.stat] ?? 0 }));
           const axes = a.profile?.radar ?? [];
           return (
-            <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
-              <Radar title={`${a.name} and ${b.name}`} series={[{ name: a.name, axes, color: "#0B7A43" }, { name: b.name, axes: radar(b, axes), color: "#0F1512" }]} />
-              <div>
-                <div className="grid grid-cols-2 gap-2">
-                  <ShirtCard name={a.name} tla={a.tla} detail={`${a.team_short}, ${a.age ?? "?"}`} />
-                  <ShirtCard name={b.name} tla={b.tla} detail={`${b.team_short}, ${b.age ?? "?"}`} />
+            <div>
+              {/* Two cards face each other across a lit readout of how alike they play. */}
+              <div className="grid grid-cols-2 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-5">
+                <div className="flex justify-end"><PlayerCard player={a} width={176} /></div>
+                <div className="col-span-2 row-start-2 flex flex-col items-center text-center sm:col-span-1 sm:row-start-auto">
+                  <div className="rounded-[10px] border-4 border-[#1b1f1d] bg-[#050706] px-3 py-2">
+                    <p className="led text-[clamp(2rem,4vw,3.2rem)] leading-none">{score.toFixed(0)}</p>
+                  </div>
+                  <p className="mt-2 max-w-[7rem] text-xs text-muted">similarity out of 100, not a probability</p>
                 </div>
-                <p className="mt-3 flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-extrabold text-accent num">{score.toFixed(0)}</span>
-                  <span className="text-sm text-muted">similarity out of 100, not a probability</span>
-                </p>
-                <ul className="mt-2 text-sm">
-                  {axes.slice(0, 3).map((axis) => (
-                    <li key={axis.stat} className="chalk flex justify-between gap-2 border-t py-1">
-                      <span className="text-muted">{axis.label} per 90</span>
-                      <span className="num">{a.profile?.per90[axis.stat].toFixed(2)} v {b.profile?.per90[axis.stat].toFixed(2)}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div><PlayerCard player={b} width={176} /></div>
               </div>
+              <ul className="mt-5 text-sm">
+                {axes.slice(0, 3).map((axis) => (
+                  <li key={axis.stat} className="chalk grid grid-cols-[1fr_auto_1fr] gap-3 border-t py-2">
+                    <span className="num text-right">{a.profile?.per90[axis.stat].toFixed(2)}</span>
+                    <span className="text-muted">{axis.label} per 90</span>
+                    <span className="num">{b.profile?.per90[axis.stat].toFixed(2)}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           );
         }}
@@ -142,7 +139,7 @@ export function PlayerSection() {
 export function TransferSection() {
   const query = useQuery({ queryKey: ["undervalued", "home"], queryFn: () => api.undervalued({ limit: 1 }) });
   return (
-    <Band tint="tint-butter" title="Who is undervalued?" lead="An estimate of each player's next recorded value, always shown with its range so a small gap is not oversold." to="/app/transfers" cta="Open Transfer Intelligence">
+    <Band title="Who is undervalued?" lead="An estimate of each player's next recorded value, always shown with its range so a small gap is not oversold." to="/app/transfers" cta="Open Transfer Intelligence">
       <DataState query={query} loading={<HomeSkeleton />} isEmpty={(d) => d.items.length === 0} empty={<EmptyState title="No player has a positive gap right now" />}>
         {(data) => {
           const v = data.items[0];
@@ -155,7 +152,7 @@ export function TransferSection() {
                   <p className="text-sm text-muted">{v.team_short}, age {v.age}</p>
                 </div>
                 <p className="ml-auto text-right">
-                  <span className="block font-display text-5xl font-extrabold text-accent num">{signed(v.gap_pct, 0)}%</span>
+                  <span className="mb-1 block w-fit rounded-[8px] border-4 border-[#1b1f1d] bg-[#050706] px-3 py-1"><span className="led block text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none">{signed(v.gap_pct, 0)}%</span></span>
                   <span className="text-sm text-muted">{ASSESSMENT[v.assessment]}</span>
                 </p>
               </div>

@@ -41,7 +41,7 @@ export function ProbabilityBar({ prediction, homeLabel, awayLabel, compact }: Pr
       <div aria-hidden className={`flex gap-0.5 overflow-hidden rounded-[2px] ${compact ? "h-1.5" : "h-2.5"}`}>
         <motion.div className="bg-accent" initial={{ flexGrow: 1 / 3 }} animate={{ flexGrow: home }} transition={transition} style={{ flexBasis: 0 }} />
         <motion.div className="bg-[#b9c1bb]" initial={{ flexGrow: 1 / 3 }} animate={{ flexGrow: draw }} transition={transition} style={{ flexBasis: 0 }} />
-        <motion.div className="bg-[#0f1512]" initial={{ flexGrow: 1 / 3 }} animate={{ flexGrow: away }} transition={transition} style={{ flexBasis: 0 }} />
+        <motion.div className="bg-[var(--away,#0f1512)]" initial={{ flexGrow: 1 / 3 }} animate={{ flexGrow: away }} transition={transition} style={{ flexBasis: 0 }} />
       </div>
       {!compact && (
         <figcaption className="mt-1 flex justify-between text-sm text-muted">

@@ -200,7 +200,7 @@ Dark neon was rejected by the user as vibe coded; white dashboard backgrounds we
 The palette is the game's own: grass, chalk, ink, a yellow card, pitch green, and a pastel programme stock that changes colour by section.
 
 ### Primary
-- **Pitch Green** (accent): the action and emphasis colour on paper. Primary buttons, focus rings, the leading value in a probability strip, upward table moves, big headline figures in the homepage sheets, the "Live" status dot.
+- **Pitch Green** (accent): the action and emphasis colour on paper. Primary buttons, focus rings, the leading value in a probability strip, upward table moves, the "Live" status dot.
 - **Scoreboard Yellow** (card-yellow): the accent on grass and at night. It replaces Pitch Green automatically inside any grass scope: the primary button turns yellow with ink text, focus rings turn yellow. It is also the colour of every lit digit (LED boards, split-flap tiles, the clue scoreboard), the step numerals of "How a number gets here", and the role line on the player card.
 
 ### Secondary
@@ -208,7 +208,7 @@ The palette is the game's own: grass, chalk, ink, a yellow card, pitch green, an
 - **Chart Green** (chart-green): the first data series in every chart (radar comparisons, model performance, value history) and the native checkbox tint. The second series is Ink.
 
 ### Tertiary
-- **Pastel programme tints**: each dashboard route wears one tint, applied to the whole content column. Mint (the default page, surface, sunken, line) is Overview, Peach is Match Centre, Lilac is Player Lab, Butter is Transfer Intelligence, Sage is Models, Periwinkle is Data, Sand is Settings. On the homepage the same tints colour the team sheets lying on the grass (Peach for matches, Lilac for players, Butter for values).
+- **Pastel programme tints**: each dashboard route wears one tint, applied to the whole content column. Mint (the default page, surface, sunken, line) is Overview, Peach is Match Centre, Lilac is Player Lab, Butter is Transfer Intelligence, Sage is Models, Periwinkle is Data, Sand is Settings. On the homepage the sections below the walk-out use Night Panels instead: near-black stadium screens (#0a100c, a hairline at white 8%) with white text, scoreboard yellow as the accent and LED readouts for the key figure, on a pitch that darkens toward the stands. Match tickets stay paper there.
 - **Table race colours** (race-ucl, race-uel, race-title, race-europe, race-survival, race-drop): solid pastel fills for whole league table rows by what that place is worth, with Ink text always. Places and fights use different hues so a reader can tell a secured spot from a live race.
 
 ### Neutral

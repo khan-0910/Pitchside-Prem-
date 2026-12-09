@@ -30,7 +30,7 @@ export function Scoreboard({ fixture }: { fixture: Fixture }) {
           initial={reduced ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: DURATION.base, ease: EASE }}
-          className="num rounded-[4px] bg-[#0f1512] px-3 py-2 text-center font-display text-[clamp(1.9rem,4.5vw,3.2rem)] font-extrabold leading-none text-white sm:px-4"
+          className="score-box num rounded-[4px] bg-[#0f1512] px-3 py-2 text-center font-display text-[clamp(1.9rem,4.5vw,3.2rem)] font-extrabold leading-none text-white sm:px-4"
         >
           {score ?? "v"}
         </motion.div>

@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/animations/gsap";
 import { prefersReducedMotion } from "@/animations/useReducedMotion";
 import { Ball } from "@/components/football/icons";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { PlayerCard } from "@/features/players/PlayerCard";
+import { cardImages, PlayerCard, strengths } from "@/features/players/PlayerCard";
 import { clubColours, inkOn } from "@/lib/clubs";
 import { timeAgo } from "@/lib/format";
 import { api } from "@/services/api";
@@ -41,7 +41,7 @@ const ordinal = (n: number) => {
 
 /** The best thing about this player's season: their strongest per-90 rank in their position. */
 function headline(p: PlayerDetail): { value: string; label: string } {
-  const best = [...(p.profile?.radar ?? [])].sort((a, b) => b.percentile - a.percentile)[0];
+  const [best] = strengths(p, 1);
   if (best && p.profile) {
     return { value: ordinal(Math.round(best.percentile)), label: `percentile for ${best.label.toLowerCase()}, per 90, among ${p.profile.position_name.toLowerCase()}s` };
   }
@@ -81,7 +81,6 @@ function TunnelLines({ wide }: { wide: boolean }) {
   const depths = wide ? [0.3, 0.52, 0.72] : [0.55, 0.78];
   return (
     <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <filter id="tunnel-glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="0.35" /></filter>
       {depths.map((f) => {
         const xl = f * (vx - mw);
         const xr = 100 - f * (100 - (vx + mw));
@@ -92,7 +91,7 @@ function TunnelLines({ wide }: { wide: boolean }) {
         return (
           <g key={f}>
             <path d={`M${xl} ${top}V${floor}M${xr} ${top}V${floor}`} stroke="#fff" strokeOpacity={0.05 + f * 0.05} vectorEffect="non-scaling-stroke" />
-            <rect x={mid - w / 2} y={top + 0.3 * (1 - f)} width={w} height={0.25 + 0.4 * (1 - f)} fill="#fff4cf" opacity={0.5 + f * 0.35} filter="url(#tunnel-glow)" />
+            <rect x={mid - w / 2} y={top + 0.3 * (1 - f)} width={w} height={0.25 + 0.4 * (1 - f)} fill="#fff4cf" opacity={0.5 + f * 0.35} />
           </g>
         );
       })}
@@ -144,7 +143,13 @@ function ClueWords({ text, max }: { text: string; max: string }) {
  * visit draws a different real player; "Open another pack" draws again. Scrolling walks you
  * through the mouth and out onto the pitch, where the rest of the page begins.
  */
-export function PackWalkout() {
+/** Resolves once the browser has a quiet moment, so heavy setup lands before an animation, not during it. */
+const idle = () => new Promise<void>((resolve) => {
+  if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 700 });
+  else globalThis.setTimeout(resolve, 200);
+});
+
+export function PackWalkout({ onSettled }: { onSettled?: () => void }) {
   const root = useRef<HTMLElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const { wide, card } = useStage();
@@ -177,10 +182,24 @@ export function PackWalkout() {
   );
 
   const player = detail.data;
+  // The card's font, art and WebGL are set up while the sealed pack floats (that float runs off the
+  // main thread), and the reveal starts only once that work is done, so nothing stalls mid-animation.
+  const [readyId, setReadyId] = useState<string>();
+  useEffect(() => {
+    if (!player) return;
+    let live = true;
+    void cardImages(player).then(idle).then(idle).then(() => { if (live) setReadyId(player.player_id); });
+    return () => { live = false; };
+  }, [player]);
+  const ready = Boolean(player) && readyId === player?.player_id;
+  useEffect(() => {
+    if (failed || prefersReducedMotion()) onSettled?.();
+  }, [failed, onSettled]);
+
   useGSAP(
     () => {
       const q = gsap.utils.selector(root);
-      if (!player) return;
+      if (!player || !ready) return;
       if (prefersReducedMotion()) {
         gsap.set(q(".pack, .clue, .flash"), { autoAlpha: 0 });
         gsap.set(q(".beam"), { opacity: 0.16 });
@@ -189,12 +208,13 @@ export function PackWalkout() {
       const first = run === 0;
       const hold = first && !seenBefore() ? 0.5 : 0.25;
       setPlaying(true);
-      gsap.set(q(".card-walk"), { autoAlpha: 0, scale: 0.2, y: -40, filter: "blur(16px)" });
-      gsap.set(q(".clue"), { autoAlpha: 0 });
-      gsap.set(q(".pack"), { autoAlpha: 1, scale: 0.55, rotationY: -30, y: 40, filter: "blur(0px)" });
+      gsap.set(q(".card-walk"), { autoAlpha: 0, scale: 0.2, y: -40 });
+      // Opacity, not visibility: a hidden clue is never drawn, so its giant type would first draw mid-reveal.
+      gsap.set(q(".clue"), { opacity: 0 });
+      gsap.set(q(".pack"), { autoAlpha: 1, scale: 0.55, rotationY: -30, y: 40 });
       gsap.set(q(".pack-sheen"), { xPercent: -160 });
 
-      const tl = gsap.timeline({ onComplete: () => { setPlaying(false); markSeen(); } });
+      const tl = gsap.timeline({ onComplete: () => { setPlaying(false); markSeen(); onSettled?.(); } });
       timeline.current = tl;
       tl.to(q(".pack"), { scale: 1, rotationY: 0, y: 0, duration: 0.5, ease: "expo.out" })
         // The pack shakes once, a sheen crosses the foil, and it bursts in the colour of the pull.
@@ -202,25 +222,24 @@ export function PackWalkout() {
         .to(q(".pack-sheen"), { xPercent: 160, duration: 0.5, ease: "power2.inOut" }, "<")
         .addLabel("burst")
         .to(q(".flash"), { keyframes: [{ opacity: 0.8, duration: 0.07 }, { opacity: 0, duration: 0.55 }] }, "burst")
-        .to(q(".pack"), { scale: 1.6, autoAlpha: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, "burst")
+        .to(q(".pack"), { scale: 1.6, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, "burst")
         .fromTo(q(".beam"), { opacity: 0 }, { opacity: 0.65, duration: 0.25 }, "burst");
 
       // Three clues, each landing hard and leaving upward: position, club, the player's best rank.
       for (const id of ["pos", "club", "stat"]) {
         const clue = q(`.clue-${id}`);
-        tl.fromTo(clue, { autoAlpha: 0, scale: 1.35, filter: "blur(12px)", y: 0 }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" });
+        tl.fromTo(clue, { opacity: 0, scale: 1.35, y: 0 }, { opacity: 1, scale: 1, duration: 0.32, ease: "expo.out" });
         if (id === "club") tl.fromTo(q(".clue-band"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, "<");
-        tl.to(clue, { autoAlpha: 0, y: -48, duration: 0.22, ease: "power2.in" }, `+=${hold}`);
+        tl.to(clue, { opacity: 0, y: -48, duration: 0.22, ease: "power2.in" }, `+=${hold}`);
       }
 
       // The walk: the card comes out of the haze in the mouth of the tunnel while the grass runs past.
       tl.addLabel("walk")
-        .to(q(".card-walk"), { autoAlpha: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out" }, "walk")
-        .fromTo(q(".floor"), { backgroundPositionY: "0px" }, { backgroundPositionY: "900px", duration: 1.2, ease: "power3.out" }, "walk")
+        .to(q(".card-walk"), { autoAlpha: 1, scale: 1, y: 0, duration: 1, ease: "power3.out" }, "walk")
         .to(q(".beam"), { opacity: 0.16, duration: 1.2 }, "walk+=0.3");
       if (first) tl.to(q(".copy > *"), { opacity: 1, y: 0, stagger: 0.07, duration: 0.55, ease: "expo.out" }, "walk+=0.35");
     },
-    { scope: root, dependencies: [player?.player_id, run], revertOnUpdate: true },
+    { scope: root, dependencies: [player?.player_id, run, ready], revertOnUpdate: true },
   );
 
   // Scrolling walks through the mouth: the tunnel opens around you until the pitch fills the screen.
@@ -274,7 +293,7 @@ export function PackWalkout() {
     if (!next) return;
     if (prefersReducedMotion()) { setPickId(next); setRun((r) => r + 1); return; }
     gsap.to(gsap.utils.selector(root)(".card-walk"), {
-      scale: 0.2, y: -40, autoAlpha: 0, filter: "blur(16px)", duration: 0.45, ease: "power2.in",
+      scale: 0.2, y: -40, autoAlpha: 0, duration: 0.4, ease: "power2.in",
       onComplete: () => { setPickId(next); setRun((r) => r + 1); },
     });
   });
@@ -301,15 +320,16 @@ export function PackWalkout() {
         {[-1, 1].map((side) => (
           <div
             key={side}
-            className="beam absolute h-[130vh] w-[60vw] opacity-0 mix-blend-screen"
+            className="beam absolute h-[130vh] w-[60vw] opacity-0 will-change-[opacity]"
             style={{
               left: `calc(var(--vx) + ${side} * var(--mw))`, top: "var(--mt)", transformOrigin: "50% 0%",
-              transform: `translateX(-50%) rotate(${side * -20}deg)`, filter: "blur(10px)",
-              background: "conic-gradient(at 50% 0%, transparent 168deg, color-mix(in srgb, var(--flare) 50%, transparent) 174deg, var(--flare) 180deg, color-mix(in srgb, var(--flare) 50%, transparent) 186deg, transparent 192deg)",
+              transform: `translateX(-50%) rotate(${side * -20}deg)`,
+              // Soft edges come from wide colour stops, not a blur filter, which would repaint every frame.
+              background: "conic-gradient(at 50% 0%, transparent 164deg, color-mix(in srgb, var(--flare) 18%, transparent) 171deg, color-mix(in srgb, var(--flare) 60%, transparent) 180deg, color-mix(in srgb, var(--flare) 18%, transparent) 189deg, transparent 196deg)",
             }}
           />
         ))}
-        <div className="flash absolute inset-0 opacity-0" style={{ background: "var(--flare)" }} />
+        <div className="flash absolute inset-0 opacity-0 will-change-[opacity]" style={{ background: "var(--flare)" }} />
       </div>
 
       <header className="relative z-30 flex items-center justify-between gap-4 px-5 py-5 sm:px-[5.5vw]">
@@ -325,7 +345,7 @@ export function PackWalkout() {
       </header>
 
       {/* The sealed pack, in the mouth of the tunnel. */}
-      <div aria-hidden className="pack absolute z-10 -translate-x-1/2 -translate-y-1/2 [perspective:900px]" style={{ left: "var(--vx)", top: "var(--cy)", width: card * 0.82 }}>
+      <div aria-hidden className="pack absolute z-10 will-change-transform -translate-x-1/2 -translate-y-1/2 [perspective:900px]" style={{ left: "var(--vx)", top: "var(--cy)", width: card * 0.82 }}>
         <div className="walkout-float relative aspect-[5/7] overflow-hidden rounded-[14px] bg-[#082a18] shadow-[0_24px_48px_rgb(0_0_0_/_0.55)]" style={{ border: "1px solid color-mix(in srgb, var(--flare) 55%, transparent)" }}>
           <div className="absolute inset-3 rounded-[8px] border border-white/15" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
@@ -340,15 +360,15 @@ export function PackWalkout() {
       {/* The clues. Each fills the screen for a beat before the next one lands. */}
       {player && stat && (
         <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
-          <div className="clue clue-pos display absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
+          <div className="clue will-change-[transform,opacity] clue-pos display absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
             <ClueWords text={(player.profile?.position_name ?? player.position ?? "").toUpperCase()} max="11rem" />
           </div>
-          <div className="clue clue-club absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
+          <div className="clue will-change-[transform,opacity] clue-club absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
             <div className="clue-band display origin-left py-[4vh]" style={{ background: main, color: inkOn(main), boxShadow: `inset 0 -10px 0 ${trim}` }}>
               <ClueWords text={player.tla} max="13rem" />
             </div>
           </div>
-          <div className="clue clue-stat absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 opacity-0">
+          <div className="clue will-change-[transform,opacity] clue-stat absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 opacity-0">
             {/* A stadium scoreboard: lit digits on a black panel, the label underneath. */}
             <div className="mx-auto w-fit rounded-[12px] border-4 border-[#1b1f1d] bg-[#050706] px-[4vw] py-[2vh]">
               <p className="led text-center text-[clamp(4rem,14vw,12rem)] leading-none">{stat.value}</p>
@@ -361,7 +381,7 @@ export function PackWalkout() {
       <div className="hero-fg pointer-events-none absolute inset-0 z-10">
         {/* The card, standing in the mouth of the tunnel against the lit pitch. */}
         <div className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "var(--vx)", top: "var(--cy)" }}>
-          <div className="card-walk">{player && <PlayerCard key={player.player_id} player={player} width={card} />}</div>
+          <div className="card-walk will-change-transform">{player && <PlayerCard key={player.player_id} player={player} width={card} />}</div>
         </div>
 
         <div className="copy pointer-events-auto absolute inset-x-5 bottom-[5vh] sm:left-[5.5vw] sm:right-auto sm:max-w-[46rem] lg:bottom-[9vh]">
@@ -378,7 +398,7 @@ export function PackWalkout() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link to="/app" className="btn-primary">Open the dashboard</Link>
-            <button type="button" onClick={another} disabled={playing || !player} className="btn-ghost !border-white/70 hover:bg-white hover:!text-[#0f1512] disabled:opacity-50">
+            <button type="button" onClick={another} disabled={playing || !ready} className="btn-ghost !border-white/70 hover:bg-white hover:!text-[#0f1512] disabled:opacity-50">
               Open another pack
             </button>
           </div>

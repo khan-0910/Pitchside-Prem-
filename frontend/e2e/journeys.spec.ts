@@ -106,7 +106,8 @@ test("on narrower screens the homepage ball runs down the touchline", async ({ p
   test.skip(info.project.name === "desktop", "wide screens use the passing line");
   await page.goto("/");
   const ball = page.getByTestId("touch-ball");
-  await expect(ball).toBeAttached();
+  // The sections below mount once the walk-out ends, so give it that long.
+  await expect(ball).toBeAttached({ timeout: 15_000 });
   const top = async () => (await ball.boundingBox())?.y ?? NaN;
   await page.evaluate(() => window.scrollTo(0, 3000));
   await expect.poll(async () => Math.abs((await top()) - 0.7 * 740)).toBeLessThan(80);
