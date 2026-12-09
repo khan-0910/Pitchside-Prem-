@@ -10,6 +10,8 @@ import { ShirtCard } from "@/components/football/ShirtCard";
 import { PlayerAvatar } from "@/components/ui/identity";
 import { DataState, EmptyState, Skeleton } from "@/components/ui/states";
 import { PinnedFixtures } from "@/features/matches/FixtureRail";
+
+import { FixtureBoard } from "./FixtureBoard";
 import { Scoreboard } from "@/features/matches/Scoreboard";
 import { ValuationScale } from "@/features/transfers/ValuationScale";
 import { ASSESSMENT, day, signed } from "@/lib/format";
@@ -76,6 +78,7 @@ export function FixturesSection() {
     <section className="relative z-10 py-14">
       <div className="mx-auto max-w-[82rem] px-[7vw] 2xl:px-10">
         <h2 data-pass className="mb-6 text-[clamp(2rem,3.4vw,3.1rem)]">Next on the fixture list</h2>
+        <div className="mb-8"><FixtureBoard /></div>
       </div>
       <PinnedFixtures fixtures={query.data} />
     </section>

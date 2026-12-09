@@ -187,10 +187,13 @@
 
   .marquee { display: flex; width: max-content; animation: marquee 80s linear infinite; }
   .marquee-host:hover .marquee, .marquee-host:focus-within .marquee { animation-play-state: paused; }
+  /* The sealed pack bobs gently while the player it holds is fetched. */
+  .walkout-float { animation: walkout-float 2.6s ease-in-out infinite alternate; }
+  @keyframes walkout-float { from { transform: translateY(-6px) rotateY(-6deg); } to { transform: translateY(6px) rotateY(6deg); } }
+  @media (prefers-reduced-motion: reduce) { .walkout-float { animation: none; } }
+
   @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-  .kick-ball { display: block; cursor: grab; border-radius: 9999px; touch-action: none; filter: drop-shadow(0 12px 10px rgb(0 40 20 / 0.55)); }
-  .kick-ball:active { cursor: grabbing; }
 
   .sub-board {
     width: fit-content; min-width: 16rem; max-width: 100%; padding: 0.65rem 1rem; border-radius: 6px;

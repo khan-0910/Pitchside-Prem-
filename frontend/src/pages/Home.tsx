@@ -1,17 +1,15 @@
 import { lazy, Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Hero } from "@/features/home/Hero";
 import { LedBoards } from "@/features/home/LedBoards";
-import { Tunnel } from "@/features/home/Tunnel";
+import { PackWalkout } from "@/features/home/PackWalkout";
 
 const Journey = lazy(() => import("@/features/home/Journey"));
 
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <Tunnel />
+      <PackWalkout />
       <LedBoards />
       <Suspense fallback={<div className="min-h-dvh" />}>
         <Journey />

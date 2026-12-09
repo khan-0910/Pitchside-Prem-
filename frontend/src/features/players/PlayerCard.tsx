@@ -1,6 +1,9 @@
+import italicFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2?url";
+import normalFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import { useEffect, useMemo, useState } from "react";
+
 import { useReducedMotion } from "@/animations/useReducedMotion";
 import HoloCard from "@/components/reactbits/HoloCard";
-import { ShirtGraphic } from "@/components/football/ShirtCard";
 import { clubColours, inkOn } from "@/lib/clubs";
 import { euros, initials } from "@/lib/format";
 import type { PlayerDetail } from "@/types/api";
@@ -8,12 +11,27 @@ import type { PlayerDetail } from "@/types/api";
 const W = 320;
 const H = 448;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const svg = (body: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Archivo, Arial, sans-serif">${body}</svg>`)}`;
+// A card is drawn as an SVG image, and an image cannot reach the page's fonts, so Archivo travels inside it.
+let fonts: Promise<string> | null = null;
+const base64 = async (url: string) => {
+  const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(out);
+};
+const face = (style: string, data: string) =>
+  `@font-face{font-family:Card;font-style:${style};font-weight:100 900;font-stretch:62.5% 125%;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+const cardFonts = () =>
+  (fonts ??= Promise.all([base64(normalFont), base64(italicFont)])
+    .then(([normal, italic]) => face("normal", normal) + face("italic", italic))
+    .catch(() => ""));
+
+const svg = (body: string, css: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Card, Archivo, sans-serif"><style>${css}</style>${body}</svg>`)}`;
 const stat = (n: number | null | undefined, d = 0) => (n == null ? "–" : n.toFixed(d));
 
 /** Front: the club's shirt colours, the player, and this season's observed numbers. */
-function front(p: PlayerDetail): string {
+function front(p: PlayerDetail, css: string): string {
   const [main, trim] = clubColours(p.tla);
   const ink = inkOn(main);
   const rows: [string, string][] = [
@@ -24,21 +42,21 @@ function front(p: PlayerDetail): string {
     <rect width="${W}" height="${H}" fill="#0f1512"/>
     <rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="10" fill="${main}"/>
     <path d="M10 250 L${W - 10} 200 V${H - 20} a10 10 0 0 1 -10 10 H20 a10 10 0 0 1 -10 -10Z" fill="#0f1512" opacity=".88"/>
-    <text x="26" y="52" fill="${ink}" font-size="34" font-weight="900" font-style="italic">${esc(p.tla)}</text>
+    <text x="26" y="52" fill="${ink}" font-size="34" font-weight="900" font-style="italic" font-stretch="125%">${esc(p.tla)}</text>
     <text x="26" y="76" fill="${ink}" font-size="15" font-weight="700" opacity=".85">${esc((p.profile?.position_name ?? p.position ?? "").toUpperCase())}</text>
-    <circle cx="${W - 70}" cy="115" r="62" fill="${trim}" opacity=".9"/>
-    <text x="${W - 70}" y="133" text-anchor="middle" fill="${inkOn(trim)}" font-size="50" font-weight="900" font-style="italic">${esc(initials(p.name))}</text>
+    <circle cx="${W - 66}" cy="132" r="52" fill="${trim}" opacity=".9"/>
+    <text x="${W - 66}" y="147" text-anchor="middle" fill="${inkOn(trim)}" font-size="40" font-weight="900" font-style="italic" font-stretch="115%">${esc(initials(p.name))}</text>
     <text x="26" y="${p.name.length > 18 ? 268 : 272}" fill="#fff" font-size="${p.name.length > 18 ? 21 : 26}" font-weight="900">${esc(p.name)}</text>
     <text x="26" y="296" fill="#ffd400" font-size="14" font-weight="700">${esc(p.profile?.role ?? p.team)}</text>
     ${rows.map(([k, v], i) => {
       const x = 26 + (i % 3) * 96, y = 340 + Math.floor(i / 3) * 56;
       return `<text x="${x}" y="${y}" fill="#fff" font-size="${k === "VALUE" ? 19 : 24}" font-weight="900">${esc(v)}</text><text x="${x}" y="${y + 18}" fill="#9fb3a6" font-size="11" font-weight="700" letter-spacing="1.5">${k}</text>`;
     }).join("")}
-  `);
+  `, css);
 }
 
 /** Back: where the player ranks in their position, per 90 minutes. */
-function back(p: PlayerDetail): string {
+function back(p: PlayerDetail, css: string): string {
   const radar = (p.profile?.radar ?? []).slice(0, 7);
   return svg(`
     <rect width="${W}" height="${H}" rx="14" fill="#0f1512"/>
@@ -52,21 +70,26 @@ function back(p: PlayerDetail): string {
         <text x="${W - 24}" y="${y + 18}" text-anchor="end" fill="#fff" font-size="16" font-weight="900">${a.percentile.toFixed(0)}</text>`;
     }).join("")}
     <text x="24" y="${H - 22}" fill="#9fb3a6" font-size="11">Tap to flip back</text>
-  `);
+  `, css);
 }
 
 /** A collectible card for the player. It tilts and catches the light; a tap flips it. */
-export function PlayerCard({ player }: { player: PlayerDetail }) {
+export function PlayerCard({ player, width = 220 }: { player: PlayerDetail; width?: number }) {
   const reduced = useReducedMotion();
-  if (reduced) return <ShirtGraphic tla={player.tla} label={initials(player.name)} size={84} />;
+  const [css, setCss] = useState<string | null>(null);
+  useEffect(() => { void cardFonts().then(setCss); }, []);
+  const images = useMemo(() => (css === null ? null : { front: front(player, css), back: back(player, css) }), [player, css]);
+  if (!images) return <div style={{ width, height: Math.round(width * 1.4) }} />;
+  // Without motion the card stays still, but it keeps its full size and stats.
+  if (reduced) return <img src={images.front} width={width} height={Math.round(width * 1.4)} alt={`${player.name} card`} className="block rounded-[14px]" />;
   return (
     <HoloCard
-      image={front(player)}
-      backImage={back(player)}
+      image={images.front}
+      backImage={images.back}
       alt={`${player.name} card. Press to flip to per 90 rankings.`}
       preset="shards"
       intensity={0.3}
-      width={220}
+      width={width}
       tiltMax={12}
     />
   );

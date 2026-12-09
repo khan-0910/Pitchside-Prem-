@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T05:46:47.181Z",
+  "title": "Design System: Pitchside",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Pitch Green",
+        "canonical": "#09663a",
+        "tonalRamp": [
+          "#050e07",
+          "#002f15",
+          "#005227",
+          "#1e7346",
+          "#469566",
+          "#6ab988",
+          "#aad6b8",
+          "#e7f2ea"
+        ]
+      },
+      "card-yellow": {
+        "role": "primary",
+        "displayName": "Scoreboard Yellow",
+        "canonical": "#ffd400",
+        "tonalRamp": [
+          "#100a00",
+          "#382000",
+          "#623900",
+          "#835a00",
+          "#a67c00",
+          "#caa000",
+          "#dfc878",
+          "#f4efdb"
+        ]
+      },
+      "grass": {
+        "role": "secondary",
+        "displayName": "Mown Grass",
+        "canonical": "#0c6e3c",
+        "tonalRamp": [
+          "#040e07",
+          "#002f12",
+          "#005222",
+          "#177441",
+          "#419661",
+          "#66ba83",
+          "#a8d6b5",
+          "#e6f2e9"
+        ]
+      },
+      "grass-band-dark": {
+        "role": "secondary",
+        "displayName": "Mown Grass, Dark Band",
+        "canonical": "#0b6738",
+        "tonalRamp": [
+          "#050e07",
+          "#002f13",
+          "#005224",
+          "#1e7343",
+          "#469563",
+          "#6ab985",
+          "#aad6b6",
+          "#e7f2e9"
+        ]
+      },
+      "grass-band-light": {
+        "role": "secondary",
+        "displayName": "Mown Grass, Light Band",
+        "canonical": "#0e7842",
+        "tonalRamp": [
+          "#040e07",
+          "#003011",
+          "#005320",
+          "#05753f",
+          "#3a975f",
+          "#60bb81",
+          "#a6d7b4",
+          "#e6f2e9"
+        ]
+      },
+      "tunnel": {
+        "role": "neutral",
+        "displayName": "Tunnel Black",
+        "canonical": "#050806",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232624",
+          "#3e4340",
+          "#5d635f",
+          "#7e8480",
+          "#a1a7a3",
+          "#c7cac8",
+          "#eeefee"
+        ]
+      },
+      "scoreboard-black": {
+        "role": "neutral",
+        "displayName": "Scoreboard Black",
+        "canonical": "#050706",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232625",
+          "#3f4341",
+          "#5e6260",
+          "#7f8381",
+          "#a2a6a4",
+          "#c7cac8",
+          "#eeeeee"
+        ]
+      },
+      "scoreboard-rim": {
+        "role": "neutral",
+        "displayName": "Scoreboard Rim",
+        "canonical": "#1b1f1d",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232624",
+          "#3f4341",
+          "#5e6260",
+          "#7f8481",
+          "#a1a6a4",
+          "#c7cac8",
+          "#eeefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f1512",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222624",
+          "#3d4440",
+          "#5c635f",
+          "#7d8480",
+          "#9fa7a3",
+          "#c6cac8",
+          "#edefee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Pitch Grey",
+        "canonical": "#48524c",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#212723",
+          "#3b453f",
+          "#5a645e",
+          "#7b857f",
+          "#9da8a1",
+          "#c4cbc7",
+          "#edefee"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Mint Page",
+        "canonical": "#dff2e6",
+        "tonalRamp": [
+          "#b9dcc6",
+          "#cfe9d8",
+          "#dff2e6",
+          "#eef9f1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Mint Surface",
+        "canonical": "#eef9f1",
+        "tonalRamp": [
+          "#b9dcc6",
+          "#cfe9d8",
+          "#dff2e6",
+          "#eef9f1"
+        ]
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Mint Sunken",
+        "canonical": "#cfe9d8",
+        "tonalRamp": [
+          "#b9dcc6",
+          "#cfe9d8",
+          "#dff2e6",
+          "#eef9f1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Mint Line",
+        "canonical": "#b9dcc6",
+        "tonalRamp": [
+          "#b9dcc6",
+          "#cfe9d8",
+          "#dff2e6",
+          "#eef9f1"
+        ]
+      },
+      "tint-peach": {
+        "role": "tertiary",
+        "displayName": "Peach Page",
+        "canonical": "#fde4d6",
+        "tonalRamp": [
+          "#eebfa6",
+          "#f9d5c1",
+          "#fde4d6",
+          "#fff1e8"
+        ]
+      },
+      "tint-peach-surface": {
+        "role": "tertiary",
+        "displayName": "Peach Surface",
+        "canonical": "#fff1e8",
+        "tonalRamp": [
+          "#eebfa6",
+          "#f9d5c1",
+          "#fde4d6",
+          "#fff1e8"
+        ]
+      },
+      "tint-lilac": {
+        "role": "tertiary",
+        "displayName": "Lilac Page",
+        "canonical": "#e8e0f8",
+        "tonalRamp": [
+          "#c7b8e6",
+          "#dacff2",
+          "#e8e0f8",
+          "#f3eefc"
+        ]
+      },
+      "tint-lilac-surface": {
+        "role": "tertiary",
+        "displayName": "Lilac Surface",
+        "canonical": "#f3eefc",
+        "tonalRamp": [
+          "#c7b8e6",
+          "#dacff2",
+          "#e8e0f8",
+          "#f3eefc"
+        ]
+      },
+      "tint-butter": {
+        "role": "tertiary",
+        "displayName": "Butter Page",
+        "canonical": "#fbefc4",
+        "tonalRamp": [
+          "#e5d28a",
+          "#f4e4a8",
+          "#fbefc4",
+          "#fdf6dc"
+        ]
+      },
+      "tint-butter-surface": {
+        "role": "tertiary",
+        "displayName": "Butter Surface",
+        "canonical": "#fdf6dc",
+        "tonalRamp": [
+          "#e5d28a",
+          "#f4e4a8",
+          "#fbefc4",
+          "#fdf6dc"
+        ]
+      },
+      "tint-sage": {
+        "role": "tertiary",
+        "displayName": "Sage Page",
+        "canonical": "#e1ebd2",
+        "tonalRamp": [
+          "#bfd1a6",
+          "#d3e1bf",
+          "#e1ebd2",
+          "#eff5e4"
+        ]
+      },
+      "tint-sage-surface": {
+        "role": "tertiary",
+        "displayName": "Sage Surface",
+        "canonical": "#eff5e4",
+        "tonalRamp": [
+          "#bfd1a6",
+          "#d3e1bf",
+          "#e1ebd2",
+          "#eff5e4"
+        ]
+      },
+      "tint-periwinkle": {
+        "role": "tertiary",
+        "displayName": "Periwinkle Page",
+        "canonical": "#dce2fa",
+        "tonalRamp": [
+          "#b6c1ec",
+          "#ccd4f6",
+          "#dce2fa",
+          "#ebeffd"
+        ]
+      },
+      "tint-periwinkle-surface": {
+        "role": "tertiary",
+        "displayName": "Periwinkle Surface",
+        "canonical": "#ebeffd",
+        "tonalRamp": [
+          "#b6c1ec",
+          "#ccd4f6",
+          "#dce2fa",
+          "#ebeffd"
+        ]
+      },
+      "tint-sand": {
+        "role": "tertiary",
+        "displayName": "Sand Page",
+        "canonical": "#f3ead9",
+        "tonalRamp": [
+          "#dac9aa",
+          "#e9dcc4",
+          "#f3ead9",
+          "#f9f3e7"
+        ]
+      },
+      "tint-sand-surface": {
+        "role": "tertiary",
+        "displayName": "Sand Surface",
+        "canonical": "#f9f3e7",
+        "tonalRamp": [
+          "#dac9aa",
+          "#e9dcc4",
+          "#f3ead9",
+          "#f9f3e7"
+        ]
+      },
+      "gold": {
+        "role": "status",
+        "displayName": "Gold (Cached)",
+        "canonical": "#6f5300",
+        "tonalRamp": [
+          "#0f0b04",
+          "#322200",
+          "#583d00",
+          "#795d12",
+          "#9b7e3a",
+          "#bfa15d",
+          "#d9c7a1",
+          "#f3eee4"
+        ]
+      },
+      "amber": {
+        "role": "status",
+        "displayName": "Amber (Stale)",
+        "canonical": "#7f4800",
+        "tonalRamp": [
+          "#110903",
+          "#3b1c00",
+          "#673200",
+          "#8a5212",
+          "#ae733a",
+          "#d3965d",
+          "#e6c1a1",
+          "#f6ece4"
+        ]
+      },
+      "alert": {
+        "role": "status",
+        "displayName": "Alert (Unavailable)",
+        "canonical": "#ad1f1a",
+        "tonalRamp": [
+          "#180504",
+          "#500000",
+          "#880000",
+          "#b0231d",
+          "#d84c40",
+          "#ff7162",
+          "#ffb0a3",
+          "#ffe8e5"
+        ]
+      },
+      "chart-green": {
+        "role": "secondary",
+        "displayName": "Chart Green",
+        "canonical": "#0b7a43",
+        "tonalRamp": [
+          "#040e07",
+          "#003010",
+          "#00541f",
+          "#00753e",
+          "#38985f",
+          "#5ebc80",
+          "#a5d8b4",
+          "#e5f2e9"
+        ]
+      },
+      "draw-grey": {
+        "role": "neutral",
+        "displayName": "Draw Grey",
+        "canonical": "#b9c1bb",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222623",
+          "#3d443f",
+          "#5c635e",
+          "#7d857f",
+          "#a0a7a1",
+          "#c6cac7",
+          "#edefee"
+        ]
+      },
+      "race-ucl": {
+        "role": "tertiary",
+        "displayName": "Champions League Place",
+        "canonical": "#a9e3b9",
+        "tonalRamp": [
+          "#060d08",
+          "#0b2c18",
+          "#154e2c",
+          "#386f4a",
+          "#5a916b",
+          "#7cb58c",
+          "#b2d3bb",
+          "#e9f1eb"
+        ]
+      },
+      "race-uel": {
+        "role": "tertiary",
+        "displayName": "Europa League Place",
+        "canonical": "#b4d8f7",
+        "tonalRamp": [
+          "#070c10",
+          "#142736",
+          "#26455f",
+          "#456580",
+          "#6587a3",
+          "#87aac7",
+          "#b8ccde",
+          "#eaeff4"
+        ]
+      },
+      "race-title": {
+        "role": "tertiary",
+        "displayName": "Title Race",
+        "canonical": "#fbdd8c",
+        "tonalRamp": [
+          "#0f0b03",
+          "#322200",
+          "#583d00",
+          "#795d00",
+          "#9b7f2c",
+          "#bfa252",
+          "#d9c89c",
+          "#f2eee3"
+        ]
+      },
+      "race-europe": {
+        "role": "tertiary",
+        "displayName": "Race for Europe",
+        "canonical": "#d6cbf6",
+        "tonalRamp": [
+          "#0c0a10",
+          "#272136",
+          "#453b5e",
+          "#645a80",
+          "#867ba2",
+          "#a89ec7",
+          "#cbc5de",
+          "#efedf4"
+        ]
+      },
+      "race-survival": {
+        "role": "tertiary",
+        "displayName": "Survival Fight",
+        "canonical": "#fdd2b8",
+        "tonalRamp": [
+          "#0f0a07",
+          "#341f12",
+          "#5b3922",
+          "#7c5841",
+          "#a07961",
+          "#c49b82",
+          "#dcc4b5",
+          "#f4ede9"
+        ]
+      },
+      "race-drop": {
+        "role": "tertiary",
+        "displayName": "Relegation Places",
+        "canonical": "#f6aeb0",
+        "tonalRamp": [
+          "#120809",
+          "#3c181b",
+          "#682d31",
+          "#8b4c50",
+          "#af6d70",
+          "#d58f92",
+          "#e7bdbe",
+          "#f7ebeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline, wordmark, walk-out clues and step numerals only. Expanded italic 900."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Homepage section questions."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "The single heading at the top of each dashboard page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dashboard board headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Site default reading text."
+      },
+      "body-dashboard": {
+        "displayName": "Body (dashboard)",
+        "purpose": "Content column text inside the dashboard."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, table headers, legends and provenance notes, in Muted."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Big figures, tables and the probability strip: condensed, tabular lining figures."
+      },
+      "led": {
+        "displayName": "LED",
+        "purpose": "Live, self-updating data on black panels in Scoreboard Yellow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-on-grass",
+        "value": "0 1px 1px rgb(0 40 20 / 0.25), 0 26px 50px -22px rgb(0 30 15 / 0.65)",
+        "purpose": "A pastel team sheet lying on the homepage grass."
+      },
+      {
+        "name": "pack-in-tunnel",
+        "value": "0 24px 48px rgb(0 0 0 / 0.55)",
+        "purpose": "The sealed pack before it bursts."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-athletic",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing: fast off the mark, soft landing. State changes, page transitions, nav menu, table slides."
+      },
+      {
+        "name": "duration-page",
+        "value": "120ms",
+        "purpose": "Route transition between dashboard pages."
+      },
+      {
+        "name": "duration-control",
+        "value": "140ms",
+        "purpose": "Button and field hover, border and press."
+      },
+      {
+        "name": "duration-quick",
+        "value": "180ms",
+        "purpose": "Small UI responses."
+      },
+      {
+        "name": "duration-ticket",
+        "value": "220ms",
+        "purpose": "Ticket lift on hover."
+      },
+      {
+        "name": "duration-base",
+        "value": "350ms",
+        "purpose": "Fade-up entrances."
+      },
+      {
+        "name": "duration-menu",
+        "value": "280ms",
+        "purpose": "Mobile menu slide-in from the right."
+      },
+      {
+        "name": "duration-slow",
+        "value": "700ms",
+        "purpose": "Probability strip segments sliding between values."
+      },
+      {
+        "name": "duration-table",
+        "value": "900ms",
+        "purpose": "League table rows sliding to their new places; numbers counting."
+      },
+      {
+        "name": "nav-pill-spring",
+        "value": "spring(stiffness 480, damping 38)",
+        "purpose": "Active nav pill sliding between items."
+      },
+      {
+        "name": "sheet-drop",
+        "value": "900ms power3.out from y 70px with a 1.4 to 1.6 degree tilt",
+        "purpose": "Homepage team sheet settling on the grass, once."
+      },
+      {
+        "name": "pack-float",
+        "value": "2.6s ease-in-out alternate, ±6px and ±6deg",
+        "purpose": "Sealed pack idling while its player loads."
+      },
+      {
+        "name": "marquee",
+        "value": "80s linear",
+        "purpose": "Ticker drift; pauses on hover or focus."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions collapse to 0.01ms",
+        "purpose": "Every animation keeps all content without motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on paper: pitch-green fill, white text, 4px corners.",
+      "html": "<button class=\"ds-btn-primary\">Open the dashboard</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.15rem;border:0;border-radius:4px;background:var(--color-accent, #09663a);color:var(--color-accent-ink, #ffffff);font-family:\"Archivo Variable\",system-ui,sans-serif;font-weight:650;font-size:16px;transition:filter 140ms,transform 140ms cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-btn-primary:hover{filter:brightness(1.08)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-accent, #09663a);outline-offset:2px}.ds-btn-primary:disabled{background:var(--color-sunken, #cfe9d8);color:var(--color-muted, #48524c);cursor:not-allowed}"
+    },
+    {
+      "name": "Primary Button on Grass",
+      "kind": "button",
+      "refersTo": "button-primary-on-grass",
+      "description": "The same button inside the grass scope: scoreboard yellow with ink text.",
+      "html": "<div class=\"ds-grass\"><button class=\"ds-btn-primary-grass\">Open the dashboard</button></div>",
+      "css": ".ds-grass{padding:24px;background-color:#0c6e3c;background-image:repeating-linear-gradient(180deg,#0b6738 0 150px,#0e7842 150px 300px);color:#fff}.ds-btn-primary-grass{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.15rem;border:0;border-radius:4px;background:#ffd400;color:#0f1512;font-family:\"Archivo Variable\",system-ui,sans-serif;font-weight:650;font-size:16px;transition:filter 140ms,transform 140ms cubic-bezier(.16,1,.3,1);cursor:pointer}.ds-btn-primary-grass:hover{filter:brightness(1.08)}.ds-btn-primary-grass:active{transform:translateY(1px)}.ds-btn-primary-grass:focus-visible{outline:2px solid #ffd400;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on paper: line border, ink text; the border darkens on hover.",
+      "html": "<button class=\"ds-btn-ghost\">See all fixtures</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.15rem;border-radius:4px;border:1px solid var(--color-line, #b9dcc6);background:transparent;color:var(--color-ink, #0f1512);font-family:\"Archivo Variable\",system-ui,sans-serif;font-weight:600;font-size:16px;transition:background-color 140ms,border-color 140ms;cursor:pointer}.ds-btn-ghost:hover{border-color:var(--color-ink, #0f1512)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-accent, #09663a);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button on Grass",
+      "kind": "button",
+      "refersTo": "button-ghost-on-grass",
+      "description": "Secondary action on grass or at night: white border, fills chalk white with ink text on hover.",
+      "html": "<div class=\"ds-grass-2\"><button class=\"ds-btn-ghost-grass\">Open another pack</button></div>",
+      "css": ".ds-grass-2{padding:24px;background:#0c6e3c}.ds-btn-ghost-grass{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.15rem;border-radius:4px;border:1px solid rgb(255 255 255 / .7);background:transparent;color:#fff;font-family:\"Archivo Variable\",system-ui,sans-serif;font-weight:600;font-size:16px;transition:background-color 140ms,border-color 140ms,color 140ms;cursor:pointer}.ds-btn-ghost-grass:hover{background:#fff;color:#0f1512}.ds-btn-ghost-grass:focus-visible{outline:2px solid #ffd400;outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input and select: surface fill, line border, 4px corners.",
+      "html": "<input class=\"ds-field\" placeholder=\"Search players\" />",
+      "css": ".ds-field{min-height:2.5rem;width:100%;max-width:20rem;padding:.35rem .7rem;border-radius:4px;background:var(--color-surface, #eef9f1);color:var(--color-ink, #0f1512);border:1px solid var(--color-line, #b9dcc6);font-family:\"Archivo Variable\",system-ui,sans-serif;font-size:15px;transition:border-color 140ms}.ds-field:hover{border-color:var(--color-muted, #48524c)}.ds-field::placeholder{color:var(--color-muted, #48524c)}.ds-field:focus-visible{outline:2px solid var(--color-accent, #09663a);outline-offset:2px}"
+    },
+    {
+      "name": "Dashboard Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Grass sidebar: chalk labels, a white pill on the active item, a white rail on the right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-active\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><circle cx=\"128\" cy=\"128\" r=\"96\"/></svg>Overview</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><circle cx=\"128\" cy=\"128\" r=\"96\"/></svg>Match Centre</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><path d=\"M80 40 32 72l24 48 24-8v104h96V112l24 8 24-48-48-32c0 26-21 40-48 40S80 66 80 40Z\"/></svg>Player Lab</a></nav>",
+      "css": ".ds-nav{position:relative;width:16rem;padding:12px 36px 12px 12px;background:#0c6e3c;display:flex;flex-direction:column;gap:2px}.ds-nav::after{content:\"\";position:absolute;top:16px;bottom:16px;right:23px;width:2px;border-radius:9px;background:rgb(255 255 255 / .35)}.ds-nav-item{display:flex;align-items:center;gap:.625rem;min-height:2.5rem;padding:0 .625rem;border-radius:5px;color:rgb(255 255 255 / .85);font-family:\"Archivo Variable\",system-ui,sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-nav-item:hover{background:rgb(255 255 255 / .1);color:#fff}.ds-nav-item:focus-visible{outline:2px solid #ffd400;outline-offset:2px}.ds-nav-active,.ds-nav-active:hover{background:#fff;color:#0f1512}"
+    },
+    {
+      "name": "Board",
+      "kind": "card",
+      "refersTo": "board",
+      "description": "Dashboard container: surface on the tinted page, 16px corners, flat, with a title and a See all link.",
+      "html": "<div class=\"ds-page\"><section class=\"ds-board\"><div class=\"ds-board-head\"><h2>Latest results</h2><a href=\"#\">See all</a></div><div class=\"ds-row\"><span>ARS 2-1 CHE</span><span class=\"ds-num\">Sat</span></div><div class=\"ds-row\"><span>LIV 0-0 MCI</span><span class=\"ds-num\">Sun</span></div></section></div>",
+      "css": ".ds-page{padding:20px;background:#fde4d6}.ds-board{padding:1.35rem;border-radius:16px;background:#fff1e8;color:#0f1512;font-family:\"Archivo Variable\",system-ui,sans-serif;font-size:15px}.ds-board-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.75rem}.ds-board-head h2{margin:0;font-size:1.125rem;font-weight:600;line-height:1.05}.ds-board-head a{font-size:.875rem;color:#48524c;text-decoration:underline;text-underline-offset:4px}.ds-board-head a:hover{color:#0f1512}.ds-board-head a:focus-visible{outline:2px solid #09663a;outline-offset:2px}.ds-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #eebfa6;transition:background-color 120ms}.ds-row:hover{background:color-mix(in srgb,#f9d5c1 45%,transparent)}.ds-num{font-variant-numeric:tabular-nums lining-nums}"
+    },
+    {
+      "name": "Team Sheet on Grass",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "A tinted sheet lying on the homepage grass, the only paper that casts a shadow.",
+      "html": "<div class=\"ds-grass-3\"><div class=\"ds-sheet\"><p class=\"ds-big\">+38%</p><p class=\"ds-cap\">model value above recorded value</p></div></div>",
+      "css": ".ds-grass-3{padding:32px;background-color:#0c6e3c;background-image:repeating-linear-gradient(180deg,#0b6738 0 150px,#0e7842 150px 300px)}.ds-sheet{padding:clamp(1.1rem,2vw,1.75rem);border-radius:14px;background:#fdf6dc;color:#0f1512;box-shadow:0 1px 1px rgb(0 40 20 / .25),0 26px 50px -22px rgb(0 30 15 / .65);font-family:\"Archivo Variable\",system-ui,sans-serif}.ds-big{margin:0;font-size:3rem;font-weight:800;font-stretch:75%;color:#09663a;font-variant-numeric:tabular-nums lining-nums}.ds-cap{margin:.25rem 0 0;font-size:.875rem;color:#48524c}"
+    },
+    {
+      "name": "Match Ticket",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "Fixture ticket with notched sides and a dashed stub; lifts 3px on hover.",
+      "html": "<div class=\"ds-ticket-host\"><div class=\"ds-ticket\" tabindex=\"0\"><strong>Arsenal v Chelsea</strong><div class=\"ds-ticket-stub\">Sat 17:30 · Home 48%</div></div></div>",
+      "css": ".ds-ticket-host{padding:20px;background:#eef9f1}.ds-ticket{width:16rem;padding:.95rem 1.05rem 1rem;border-radius:6px;background:#dff2e6;color:#0f1512;font-family:\"Archivo Variable\",system-ui,sans-serif;font-size:15px;-webkit-mask:radial-gradient(circle 9px at 0 66%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 66%,transparent 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 66%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 66%,transparent 97%,#000) right/51% 100% no-repeat;transition:transform 220ms cubic-bezier(.16,1,.3,1)}.ds-ticket:hover,.ds-ticket:focus-visible{transform:translateY(-3px);outline:none}.ds-ticket-stub{margin-top:.8rem;padding-top:.7rem;border-top:1.5px dashed #b9dcc6;font-size:.875rem;color:#48524c;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "LED Board",
+      "kind": "custom",
+      "refersTo": "led-board",
+      "description": "Live results in lit yellow on a black panel with dark rims.",
+      "html": "<div class=\"ds-led\" role=\"img\" aria-label=\"Latest results\">ARS 2-1 CHE   •   LIV 0-0 MCI</div>",
+      "css": ".ds-led{padding:.5rem 1rem;background:#050706;border-top:4px solid #1b1f1d;border-bottom:4px solid #1b1f1d;color:#ffd400;font-family:ui-monospace,\"Cascadia Code\",Menlo,monospace;font-weight:600;letter-spacing:.08em;font-size:1.5rem;white-space:pre;overflow:hidden}"
+    },
+    {
+      "name": "Probability Strip",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Home, draw, away chances as three flush segments; the leader is coloured accent.",
+      "html": "<figure class=\"ds-prob\"><div class=\"ds-prob-nums\"><span class=\"ds-lead\">48%</span><span class=\"ds-mut\">27%</span><span>25%</span></div><div class=\"ds-prob-bar\"><i style=\"flex-grow:48;background:#09663a\"></i><i style=\"flex-grow:27;background:#b9c1bb\"></i><i style=\"flex-grow:25;background:#0f1512\"></i></div><figcaption><span>Arsenal win</span><span>Draw</span><span>Chelsea win</span></figcaption></figure>",
+      "css": ".ds-prob{margin:0;max-width:24rem;padding:16px;background:#fff1e8;color:#0f1512;font-family:\"Archivo Variable\",system-ui,sans-serif}.ds-prob-nums,.ds-prob figcaption{display:flex;justify-content:space-between}.ds-prob-nums{font-size:1.875rem;font-weight:600;font-stretch:75%;font-variant-numeric:tabular-nums lining-nums;margin-bottom:4px}.ds-lead{color:#09663a}.ds-mut{color:#48524c}.ds-prob-bar{display:flex;gap:2px;height:10px;border-radius:2px;overflow:hidden}.ds-prob-bar i{flex-basis:0;transition:flex-grow 700ms cubic-bezier(.16,1,.3,1)}.ds-prob figcaption{margin-top:4px;font-size:.875rem;color:#48524c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Matchday Programme",
+    "overview": "Pitchside is a football ground on matchday, told in two registers that share one system. The cover is night: a near-black tunnel, floodlit haze, a pack that bursts and a real player walking out on a holographic card. Inside is the programme itself: printed team sheets and boards in pastel paper, ink text, a pitch-green accent, every number set in tabular figures and every prediction showing its own arithmetic. Grass is the hinge between them. The homepage journey, the dashboard sidebar and the mobile menu all stand on the same mown-stripe grass, and anything placed on it reads white with scoreboard yellow as its highlight.\n\nEvery material is borrowed from the ground, never from software: chalk lines, LED advertising boards, split-flap departure boards, match tickets with torn stubs, shirt colours, the ball. Club identity arrives only through shirt colours and three-letter codes, because crests, logos and player photographs are not available to the product. Density is programme-like rather than terminal-like: generous bands on the homepage, compact firm tables in the dashboard. Motion is reserved for a football moment or a change in the data.\n\nDark neon was rejected by the user as vibe coded; white dashboard backgrounds were rejected in favour of pastels.",
+    "keyCharacteristics": [
+      "One family, Archivo Variable, in three widths: expanded italic 900 for shouts, normal for reading, condensed for numbers.",
+      "Colours are named by job and flipped by scope: the same component reads ink-on-paper on a pastel and white-on-grass on the pitch.",
+      "Night stadium for the homepage cover (tunnel, grass, chalk, scoreboard yellow); pastel paper per section inside the dashboard.",
+      "Live data appears as lit yellow digits on black panels; club colours live only inside cards and club marks.",
+      "Paper lying on grass casts a shadow; boards on pastel paper are flat."
+    ],
+    "rules": [
+      {
+        "name": "The Scope Flip Rule",
+        "body": "Colours are named by job, never by hue. A block that sits on grass takes the grass scope, which turns ink to white, muted to 82% white, the accent to Scoreboard Yellow and lines to 30% white; a sheet lying on the grass takes the paper scope back. Never hand-colour text white on grass; wrap it in the scope.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Per Ground Rule",
+        "body": "Paper uses Pitch Green, grass and night use Scoreboard Yellow. The two never compete on one surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shirt Colours Stay in the Card Rule",
+        "body": "Club colours appear only inside the player card, shirt cards, club marks and the full-width club clue band of the walk-out. They never tint page chrome, buttons or sections.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pastel Per Section Rule",
+        "body": "Each dashboard section wears exactly one tint, swapping page, surface, sunken and line together. Text stays Ink and the accent stays Pitch Green in every tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Widths Rule",
+        "body": "Expanded for shouts, normal for reading, condensed for numbers. Do not introduce a second family for display or body.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shout Sparingly Rule",
+        "body": "The italic display is for the hero headline, the wordmark, walk-out clues and step numerals. Section and page headings stay upright 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Digits Rule",
+        "body": "Live data that changes on its own (results, next fixtures, the pull's headline rank) is set in lit yellow on a black panel. Every other figure uses tabular numerals so columns line up and counting animations do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper on Grass Rule",
+        "body": "Only objects resting on grass cast shadows. Boards on pastel paper stay flat; hover is a tonal shift, not a lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Floodlight Only Glow Rule",
+        "body": "Blur and glow belong to stadium light: tunnel ceiling lights, floodlight beams and the burst flash. No glowing buttons, borders or text.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** wrap anything placed on grass in the grass scope and any paper on grass in the paper scope, so text, accent, line and focus colours flip together.",
+      "**Do** give each dashboard section its own tint and keep Ink text and the Pitch Green accent constant across tints.",
+      "**Do** set every figure in tabular lining numerals, and live, self-updating data in lit Scoreboard Yellow on a black panel.",
+      "**Do** show clubs by shirt colours and three-letter codes only.",
+      "**Do** keep the italic expanded 900 display for the hero headline, the wordmark, walk-out clues and step numerals.",
+      "**Do** use the athletic ease (fast off the mark, soft landing) for state changes, and give every animation a reduced-motion path that keeps all content.",
+      "**Do** separate rows with chalk lines rather than boxing each item."
+    ],
+    "donts": [
+      "**Don't** use white backgrounds for dashboard sections; the pastel tints replace them.",
+      "**Don't** use dark neon styling (glowing accents on black, neon outlines); the user rejected it as vibe coded. Night belongs to the homepage tunnel only, lit by floodlights.",
+      "**Don't** use player photographs, club crests or league logos.",
+      "**Don't** put club colours on page chrome, buttons or section backgrounds.",
+      "**Don't** put Pitch Green and Scoreboard Yellow on the same surface as competing accents.",
+      "**Don't** add shadows to boards on paper or glows to controls; only objects on grass cast shadows, and only stadium light glows.",
+      "**Don't** add tracked uppercase eyebrow labels above headings; tracking belongs to LED type and the stat keys on the player card.",
+      "**Don't** animate anything that is not a football moment or a change in the data."
+    ]
+  }
+}
